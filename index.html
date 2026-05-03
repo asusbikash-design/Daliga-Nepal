@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<!-- saved from url=(0049)file:///C:/Users/Asus/Downloads/Daliga.index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daliga Nepal — Premier League</title>
+<link href="./index_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a0e1a;
+    --navy2: #111827;
+    --navy3: #1a2236;
+    --slate: #1e2d45;
+    --card: #ffffff0d;
+    --card2: #ffffff14;
+    --border: #ffffff18;
+    --gold: #f5c842;
+    --gold2: #e6a800;
+    --green: #22c55e;
+    --yellow: #facc15;
+    --red: #ef4444;
+    --cyan: #38bdf8;
+    --white: #f0f4ff;
+    --muted: #8a9bb8;
+    --accent: #3b6ef5;
+    --accent2: #5a8aff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BG */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 0%, #1a3a6e33, transparent),
+      radial-gradient(ellipse 60% 50% at 90% 100%, #0d2a5233, transparent),
+      radial-gradient(ellipse 50% 40% at 50% 50%, #0e1a2e55, transparent);
+    pointer-events: none;
+  }
+
+  /* PITCH LINES BG */
+  body::after {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .wrapper { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 0 16px 40px; }
+
+  /* ── HEADER ── */
+  header {
+    padding: 28px 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .header-left { display: flex; align-items: center; gap: 16px; }
+
+  .logo-badge {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 4px 20px #f5c84244;
+    flex-shrink: 0;
+  }
+
+  .header-titles { display: flex; flex-direction: column; }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    letter-spacing: 3px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+
+
+  .header-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+  .btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding: 9px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.18s;
+    text-transform: uppercase;
+  }
+
+  .btn-danger {
+    background: transparent;
+    border: 1.5px solid #ef444455;
+    color: var(--red);
+  }
+  .btn-danger:hover { background: #ef44441a; border-color: var(--red); transform: translateY(-1px); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    box-shadow: 0 4px 14px #3b6ef540;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px #3b6ef560; }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #0a0e1a;
+    box-shadow: 0 4px 14px #f5c84240;
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 20px #f5c84260; }
+
+  /* ── NEXT MATCH CARD ── */
+  .next-match-section { margin-bottom: 26px; }
+
+  .next-match-card {
+    background: linear-gradient(135deg, #1a2f5e, #0f2040);
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 8px 32px #3b6ef528, inset 0 0 40px #3b6ef508;
+    flex-wrap: wrap;
+  }
+
+  .next-match-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .next-match-teams {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(22px, 4vw, 36px);
+    letter-spacing: 2px;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .vs-badge {
+    background: var(--gold);
+    color: #0a0e1a;
+    font-size: 14px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 1px;
+  }
+
+  .next-match-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .next-fixture-id {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  /* ── MAIN GRID ── */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── SECTION CARDS ── */
+  .section-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .section-header {
+    padding: 16px 20px;
+    background: var(--card2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+
+  .section-sub {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 1px;
+  }
+
+  /* ── STANDINGS TABLE ── */
+  .standings-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  .standings-table thead tr {
+    background: #ffffff08;
+  }
+
+  .standings-table th {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .standings-table th:first-child,
+  .standings-table th:nth-child(2) { text-align: left; }
+
+  .standings-table td {
+    padding: 11px 8px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 500;
+  }
+
+  .standings-table td:first-child,
+  .standings-table td:nth-child(2) { text-align: left; }
+
+  .standings-table tbody tr {
+    transition: background 0.15s;
+    cursor: default;
+  }
+  .standings-table tbody tr:hover { background: var(--card2); }
+
+  .rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  .rank-1 { background: linear-gradient(135deg, #f5c842, #e6a800); color: #0a0e1a; }
+  .rank-2 { background: linear-gradient(135deg, #aab8cc, #7a8fa8); color: #0a0e1a; }
+  .rank-3 { background: linear-gradient(135deg, #cd7f32, #a05e1a); color: #fff; }
+  .rank-4, .rank-5 { background: #ffffff18; color: var(--muted); }
+
+  .pts-cell {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  .club-name-cell {
+    font-weight: 600;
+    color: var(--white);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  /* ── FIXTURES LIST ── */
+  .fixtures-list {
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 10px 16px;
+  }
+
+  .fixtures-list::-webkit-scrollbar { width: 4px; }
+  .fixtures-list::-webkit-scrollbar-track { background: transparent; }
+  .fixtures-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .fixture-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    margin-bottom: 5px;
+    gap: 10px;
+    transition: background 0.15s;
+  }
+  .fixture-item:hover { background: var(--card2); }
+
+  .fixture-teams {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--white);
+    flex: 1;
+    min-width: 0;
+  }
+
+  .fixture-score {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    white-space: nowrap;
+  }
+
+  .fixture-num {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    width: 22px;
+    flex-shrink: 0;
+  }
+
+  .status-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+  .status-played { background: #22c55e22; color: var(--green); border: 1px solid #22c55e44; }
+  .status-pending { background: #facc1522; color: var(--yellow); border: 1px solid #facc1544; }
+
+  /* ── MATCH ENTRY ── */
+  .entry-panel { padding: 18px 20px; }
+
+  .form-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .form-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .form-group { flex: 1; min-width: 120px; }
+
+  select, input[type="number"] {
+    width: 100%;
+    background: var(--slate);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 13.5px;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.15s;
+    -webkit-appearance: none;
+  }
+
+  select:focus, input[type="number"]:focus {
+    border-color: var(--accent2);
+    box-shadow: 0 0 0 3px #3b6ef520;
+  }
+
+  select option { background: var(--navy2); }
+
+  .goals-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 10px;
+    align-items: end;
+    margin-bottom: 14px;
+  }
+
+  .vs-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--muted);
+    text-align: center;
+    padding-bottom: 10px;
+  }
+
+  .team-goal-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+  /* ── GOAL SPINNER ── */
+  .goal-spinner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    user-select: none;
+  }
+
+  .spinner-btn {
+    width: 44px; height: 32px;
+    background: var(--slate);
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+    line-height: 1;
+    border-radius: 0;
+    flex-shrink: 0;
+  }
+
+  .spinner-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent2); }
+  .spinner-btn:active { background: var(--accent2); transform: scale(0.94); }
+
+  .spinner-btn.top { border-radius: 10px 10px 0 0; border-bottom: none; }
+  .spinner-btn.bottom { border-radius: 0 0 10px 10px; border-top: none; }
+
+  .spinner-display {
+    width: 44px; height: 52px;
+    background: var(--slate);
+    border: 1.5px solid var(--border);
+    color: var(--white);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    text-align: center;
+    line-height: 52px;
+    border-top: none;
+    border-bottom: none;
+    transition: color 0.15s;
+  }
+
+  .spinner-display.bump {
+    animation: scoreBump 0.18s ease;
+  }
+
+  @keyframes scoreBump {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.22); color: var(--gold); }
+    100% { transform: scale(1); }
+  }
+
+  .goals-row-new {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .goal-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .save-btn-row { display: flex; gap: 10px; }
+
+  .error-msg {
+    color: var(--red);
+    font-size: 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    margin-top: -6px;
+    margin-bottom: 10px;
+    min-height: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  .success-msg {
+    color: var(--green);
+    font-size: 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    margin-top: -6px;
+    margin-bottom: 10px;
+    min-height: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── SEASON COMPLETE ── */
+  .season-complete {
+    text-align: center;
+    padding: 30px 20px;
+  }
+
+  .season-complete-icon { font-size: 48px; margin-bottom: 10px; }
+
+  .season-complete-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--gold);
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal-box {
+    background: #131f35;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 32px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+    animation: popIn 0.2s ease;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.88) translateY(16px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  .modal-icon { font-size: 40px; margin-bottom: 12px; }
+
+  .modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .modal-text {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  .modal-buttons { display: flex; gap: 10px; justify-content: center; }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+  }
+
+  .stat-chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 100px;
+  }
+
+  .stat-chip-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  .stat-chip-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .season-progress {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .progress-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .progress-bar {
+    height: 5px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    border-radius: 10px;
+    transition: width 0.4s ease;
+  }
+
+  /* ── FORM FORM EXTRA ── */
+  .right-col { display: flex; flex-direction: column; gap: 20px; }
+
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-left">
+      <div class="logo-badge">🇳🇵</div>
+      <div class="header-titles">
+        <h1>Daliga Nepal</h1>
+
+      </div>
+    </div>
+    <div class="header-right">
+      <span id="syncStatus" style="font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; letter-spacing: 1px; color: rgb(34, 197, 94); padding: 6px 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.094); border-radius: 20px;">✓ Live — synced</span>
+      <button class="btn btn-danger" onclick="openResetModal()">New Season</button>
+    </div>
+  </header>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar" id="statsBar">
+    <div class="stat-chip">
+      <span class="stat-chip-val">0</span>
+      <span class="stat-chip-label">Matches Played</span>
+    </div>
+    <div class="stat-chip">
+      <span class="stat-chip-val">40</span>
+      <span class="stat-chip-label">Remaining</span>
+    </div>
+    <div class="stat-chip">
+      <span class="stat-chip-val">0</span>
+      <span class="stat-chip-label">Goals Scored</span>
+    </div>
+    <div class="stat-chip" style="flex:2">
+      <span class="stat-chip-val" style="font-size:17px;letter-spacing:0">—</span>
+      <span class="stat-chip-label">Current Leader</span>
+    </div>
+  </div>
+
+  <!-- NEXT MATCH -->
+  <div class="next-match-section" id="nextMatchSection"><div class="next-match-card">
+    <div>
+      <div class="next-match-label">⚡ Next Fixture</div>
+      <div class="next-match-teams">
+        Lupin Villa
+        <span class="vs-badge">VS</span>
+        Royal Madrid
+      </div>
+      <div class="next-match-meta">Fixture #1 &nbsp;·&nbsp; 40 remaining</div>
+    </div>
+    <div class="next-fixture-id" style="text-align:right">
+      <div style="font-family:&#39;Bebas Neue&#39;,sans-serif;font-size:32px;color:var(--gold);line-height:1">40</div>
+      <div style="font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase">Left</div>
+    </div>
+  </div></div>
+
+  <!-- MAIN GRID -->
+  <div class="main-grid">
+
+    <!-- LEFT: STANDINGS -->
+    <div class="section-card">
+      <div class="section-header">
+        <span class="section-title">Standings</span>
+        <span class="section-sub" id="standingsSub">Season 2024/25</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="standings-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Club</th>
+              <th>MP</th>
+              <th>W</th>
+              <th>D</th>
+              <th>L</th>
+              <th>GF</th>
+              <th>PTS</th>
+            </tr>
+          </thead>
+          <tbody id="standingsBody"><tr>
+      <td><span class="rank-badge rank-1">1</span></td>
+      <td><span class="club-name-cell">Lupin Villa</span></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td><span class="pts-cell">0</span></td>
+    </tr><tr>
+      <td><span class="rank-badge rank-2">2</span></td>
+      <td><span class="club-name-cell">Royal Madrid</span></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td><span class="pts-cell">0</span></td>
+    </tr><tr>
+      <td><span class="rank-badge rank-3">3</span></td>
+      <td><span class="club-name-cell">Mehaw Munich</span></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td><span class="pts-cell">0</span></td>
+    </tr><tr>
+      <td><span class="rank-badge rank-4">4</span></td>
+      <td><span class="club-name-cell">White Elite</span></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td><span class="pts-cell">0</span></td>
+    </tr><tr>
+      <td><span class="rank-badge rank-5">5</span></td>
+      <td><span class="club-name-cell">Madrid 2014</span></td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td><span class="pts-cell">0</span></td>
+    </tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- RIGHT COL -->
+    <div class="right-col">
+
+      <!-- MATCH ENTRY -->
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-title">Enter Result</span>
+          <span class="section-sub">Pending fixtures only</span>
+        </div>
+        <div class="entry-panel" id="entryPanel">
+    <div class="form-group" style="margin-bottom:16px">
+      <label class="form-label">Select Fixture</label>
+      <select id="fixtureSelect" onchange="onFixtureChange()"><option value="1" selected="">
+      #1: Lupin Villa vs Royal Madrid
+    </option><option value="2">
+      #2: Lupin Villa vs Mehaw Munich
+    </option><option value="3">
+      #3: Lupin Villa vs White Elite
+    </option><option value="4">
+      #4: Lupin Villa vs Madrid 2014
+    </option><option value="5">
+      #5: Royal Madrid vs Mehaw Munich
+    </option><option value="6">
+      #6: Royal Madrid vs White Elite
+    </option><option value="7">
+      #7: Royal Madrid vs Madrid 2014
+    </option><option value="8">
+      #8: Mehaw Munich vs White Elite
+    </option><option value="9">
+      #9: Mehaw Munich vs Madrid 2014
+    </option><option value="10">
+      #10: White Elite vs Madrid 2014
+    </option><option value="11">
+      #11: Royal Madrid vs Lupin Villa
+    </option><option value="12">
+      #12: Mehaw Munich vs Lupin Villa
+    </option><option value="13">
+      #13: White Elite vs Lupin Villa
+    </option><option value="14">
+      #14: Madrid 2014 vs Lupin Villa
+    </option><option value="15">
+      #15: Mehaw Munich vs Royal Madrid
+    </option><option value="16">
+      #16: White Elite vs Royal Madrid
+    </option><option value="17">
+      #17: Madrid 2014 vs Royal Madrid
+    </option><option value="18">
+      #18: White Elite vs Mehaw Munich
+    </option><option value="19">
+      #19: Madrid 2014 vs Mehaw Munich
+    </option><option value="20">
+      #20: Madrid 2014 vs White Elite
+    </option><option value="21">
+      #21: Lupin Villa vs Royal Madrid
+    </option><option value="22">
+      #22: Lupin Villa vs Mehaw Munich
+    </option><option value="23">
+      #23: Lupin Villa vs White Elite
+    </option><option value="24">
+      #24: Lupin Villa vs Madrid 2014
+    </option><option value="25">
+      #25: Royal Madrid vs Mehaw Munich
+    </option><option value="26">
+      #26: Royal Madrid vs White Elite
+    </option><option value="27">
+      #27: Royal Madrid vs Madrid 2014
+    </option><option value="28">
+      #28: Mehaw Munich vs White Elite
+    </option><option value="29">
+      #29: Mehaw Munich vs Madrid 2014
+    </option><option value="30">
+      #30: White Elite vs Madrid 2014
+    </option><option value="31">
+      #31: Royal Madrid vs Lupin Villa
+    </option><option value="32">
+      #32: Mehaw Munich vs Lupin Villa
+    </option><option value="33">
+      #33: White Elite vs Lupin Villa
+    </option><option value="34">
+      #34: Madrid 2014 vs Lupin Villa
+    </option><option value="35">
+      #35: Mehaw Munich vs Royal Madrid
+    </option><option value="36">
+      #36: White Elite vs Royal Madrid
+    </option><option value="37">
+      #37: Madrid 2014 vs Royal Madrid
+    </option><option value="38">
+      #38: White Elite vs Mehaw Munich
+    </option><option value="39">
+      #39: Madrid 2014 vs Mehaw Munich
+    </option><option value="40">
+      #40: Madrid 2014 vs White Elite
+    </option></select>
+    </div>
+    <div class="goals-row-new">
+      <div class="goal-group">
+        <div class="team-goal-label" id="homeLabel" style="font-size:12px;font-family:&#39;Barlow Condensed&#39;,sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase;text-align:center;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Lupin Villa</div>
+        <div class="goal-spinner">
+          <button class="spinner-btn top" onclick="changeGoal(&#39;home&#39;,1)">▲</button>
+          <div class="spinner-display" id="homeDisplay">0</div>
+          <button class="spinner-btn bottom" onclick="changeGoal(&#39;home&#39;,-1)">▼</button>
+        </div>
+      </div>
+      <div class="vs-label" style="font-family:&#39;Bebas Neue&#39;,sans-serif;font-size:26px;color:var(--muted);text-align:center;padding-top:22px">VS</div>
+      <div class="goal-group">
+        <div class="team-goal-label" id="awayLabel" style="font-size:12px;font-family:&#39;Barlow Condensed&#39;,sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase;text-align:center;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Royal Madrid</div>
+        <div class="goal-spinner">
+          <button class="spinner-btn top" onclick="changeGoal(&#39;away&#39;,1)">▲</button>
+          <div class="spinner-display" id="awayDisplay">0</div>
+          <button class="spinner-btn bottom" onclick="changeGoal(&#39;away&#39;,-1)">▼</button>
+        </div>
+      </div>
+    </div>
+    <div id="entryMsg" class="error-msg"></div>
+    <div class="save-btn-row">
+      <button class="btn btn-gold" style="flex:1" onclick="saveResult()">Save Result</button>
+    </div>
+  </div>
+      </div>
+
+      <!-- FIXTURES -->
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-title">All Fixtures</span>
+          <span class="section-sub" id="fixturesSub">0 / 40 played</span>
+        </div>
+        <div class="season-progress">
+          <div class="progress-label">
+            <span>Season Progress</span>
+            <span id="progressPct">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="fixtures-list" id="fixturesList"><div class="fixture-item">
+      <span class="fixture-num">1</span>
+      <span class="fixture-teams">Lupin Villa <span style="color:var(--muted);font-weight:400">vs</span> Royal Madrid</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">2</span>
+      <span class="fixture-teams">Lupin Villa <span style="color:var(--muted);font-weight:400">vs</span> Mehaw Munich</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">3</span>
+      <span class="fixture-teams">Lupin Villa <span style="color:var(--muted);font-weight:400">vs</span> White Elite</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">4</span>
+      <span class="fixture-teams">Lupin Villa <span style="color:var(--muted);font-weight:400">vs</span> Madrid 2014</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">5</span>
+      <span class="fixture-teams">Royal Madrid <span style="color:var(--muted);font-weight:400">vs</span> Mehaw Munich</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">6</span>
+      <span class="fixture-teams">Royal Madrid <span style="color:var(--muted);font-weight:400">vs</span> White Elite</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">7</span>
+      <span class="fixture-teams">Royal Madrid <span style="color:var(--muted);font-weight:400">vs</span> Madrid 2014</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">8</span>
+      <span class="fixture-teams">Mehaw Munich <span style="color:var(--muted);font-weight:400">vs</span> White Elite</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">9</span>
+      <span class="fixture-teams">Mehaw Munich <span style="color:var(--muted);font-weight:400">vs</span> Madrid 2014</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">10</span>
+      <span class="fixture-teams">White Elite <span style="color:var(--muted);font-weight:400">vs</span> Madrid 2014</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">11</span>
+      <span class="fixture-teams">Royal Madrid <span style="color:var(--muted);font-weight:400">vs</span> Lupin Villa</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">12</span>
+      <span class="fixture-teams">Mehaw Munich <span style="color:var(--muted);font-weight:400">vs</span> Lupin Villa</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">13</span>
+      <span class="fixture-teams">White Elite <span style="color:var(--muted);font-weight:400">vs</span> Lupin Villa</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">14</span>
+      <span class="fixture-teams">Madrid 2014 <span style="color:var(--muted);font-weight:400">vs</span> Lupin Villa</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">15</span>
+      <span class="fixture-teams">Mehaw Munich <span style="color:var(--muted);font-weight:400">vs</span> Royal Madrid</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">16</span>
+      <span class="fixture-teams">White Elite <span style="color:var(--muted);font-weight:400">vs</span> Royal Madrid</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">17</span>
+      <span class="fixture-teams">Madrid 2014 <span style="color:var(--muted);font-weight:400">vs</span> Royal Madrid</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">18</span>
+      <span class="fixture-teams">White Elite <span style="color:var(--muted);font-weight:400">vs</span> Mehaw Munich</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">19</span>
+      <span class="fixture-teams">Madrid 2014 <span style="color:var(--muted);font-weight:400">vs</span> Mehaw Munich</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">20</span>
+      <span class="fixture-teams">Madrid 2014 <span style="color:var(--muted);font-weight:400">vs</span> White Elite</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">21</span>
+      <span class="fixture-teams">Lupin Villa <span style="color:var(--muted);font-weight:400">vs</span> Royal Madrid</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">22</span>
+      <span class="fixture-teams">Lupin Villa <span style="color:var(--muted);font-weight:400">vs</span> Mehaw Munich</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">23</span>
+      <span class="fixture-teams">Lupin Villa <span style="color:var(--muted);font-weight:400">vs</span> White Elite</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">24</span>
+      <span class="fixture-teams">Lupin Villa <span style="color:var(--muted);font-weight:400">vs</span> Madrid 2014</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">25</span>
+      <span class="fixture-teams">Royal Madrid <span style="color:var(--muted);font-weight:400">vs</span> Mehaw Munich</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">26</span>
+      <span class="fixture-teams">Royal Madrid <span style="color:var(--muted);font-weight:400">vs</span> White Elite</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">27</span>
+      <span class="fixture-teams">Royal Madrid <span style="color:var(--muted);font-weight:400">vs</span> Madrid 2014</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">28</span>
+      <span class="fixture-teams">Mehaw Munich <span style="color:var(--muted);font-weight:400">vs</span> White Elite</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">29</span>
+      <span class="fixture-teams">Mehaw Munich <span style="color:var(--muted);font-weight:400">vs</span> Madrid 2014</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">30</span>
+      <span class="fixture-teams">White Elite <span style="color:var(--muted);font-weight:400">vs</span> Madrid 2014</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">31</span>
+      <span class="fixture-teams">Royal Madrid <span style="color:var(--muted);font-weight:400">vs</span> Lupin Villa</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">32</span>
+      <span class="fixture-teams">Mehaw Munich <span style="color:var(--muted);font-weight:400">vs</span> Lupin Villa</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">33</span>
+      <span class="fixture-teams">White Elite <span style="color:var(--muted);font-weight:400">vs</span> Lupin Villa</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">34</span>
+      <span class="fixture-teams">Madrid 2014 <span style="color:var(--muted);font-weight:400">vs</span> Lupin Villa</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">35</span>
+      <span class="fixture-teams">Mehaw Munich <span style="color:var(--muted);font-weight:400">vs</span> Royal Madrid</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">36</span>
+      <span class="fixture-teams">White Elite <span style="color:var(--muted);font-weight:400">vs</span> Royal Madrid</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">37</span>
+      <span class="fixture-teams">Madrid 2014 <span style="color:var(--muted);font-weight:400">vs</span> Royal Madrid</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">38</span>
+      <span class="fixture-teams">White Elite <span style="color:var(--muted);font-weight:400">vs</span> Mehaw Munich</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">39</span>
+      <span class="fixture-teams">Madrid 2014 <span style="color:var(--muted);font-weight:400">vs</span> Mehaw Munich</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div><div class="fixture-item">
+      <span class="fixture-num">40</span>
+      <span class="fixture-teams">Madrid 2014 <span style="color:var(--muted);font-weight:400">vs</span> White Elite</span>
+      
+      <span class="status-badge status-pending">PENDING</span>
+    </div></div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="resetModal">
+  <div class="modal-box">
+    <div class="modal-icon">⚠️</div>
+    <div class="modal-title">New Season?</div>
+    <p class="modal-text">This will permanently delete all match results and reset the league table. This action cannot be undone.</p>
+    <div class="modal-buttons">
+      <button class="btn btn-danger" onclick="confirmReset()">Yes, Reset</button>
+      <button class="btn btn-primary" onclick="closeResetModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── CONFIG ──
+// 1. Go to https://jsonbin.io → Sign up free → API Keys → copy Secret Key
+// 2. Paste it below (keep the quotes)
+const JSONBIN_API_KEY = '$2a$10$PBm4YlA3ZLkyusqe4G5ZBONMvyDgqSXaQ1pDg/6gm79w4Ic1zb.L6';
+
+// 3. Leave BIN_ID empty the FIRST time. After first save, the bin ID is stored
+//    automatically. If you want to reset, clear localStorage key 'daliga_bin_id'
+let BIN_ID = localStorage.getItem('daliga_bin_id') || '';
+
+const CLUBS = ['Lupin Villa', 'Royal Madrid', 'Mehaw Munich', 'White Elite', 'Madrid 2014'];
+
+function generateFixtures() {
+  const pairs = [];
+  for (let i = 0; i < CLUBS.length; i++)
+    for (let j = i + 1; j < CLUBS.length; j++)
+      pairs.push([CLUBS[i], CLUBS[j]]);
+  const fixtures = [];
+  let id = 1;
+  [0,1,2,3].forEach(round => {
+    pairs.forEach(([a, b]) => {
+      const home = round % 2 === 0 ? a : b;
+      const away = round % 2 === 0 ? b : a;
+      fixtures.push({ id, home, away, played: false, homeGoals: null, awayGoals: null });
+      id++;
+    });
+  });
+  return fixtures;
+}
+
+let state = { fixtures: generateFixtures() };
+let isSaving = false;
+let pollInterval = null;
+
+// ── SYNC STATUS UI ──
+function setSyncStatus(text, color) {
+  const el = document.getElementById('syncStatus');
+  if (el) { el.textContent = text; el.style.color = color; }
+}
+
+// ── JSONBIN API ──
+async function loadFromCloud() {
+  if (!JSONBIN_API_KEY || JSONBIN_API_KEY === 'PASTE_YOUR_SECRET_KEY_HERE') {
+    setSyncStatus('⚠ Add your JSONbin API key to enable live sync', '#facc15');
+    // fallback to localStorage
+    try {
+      const raw = localStorage.getItem('daliga_local');
+      if (raw) state = JSON.parse(raw);
+    } catch(e) {}
+    renderAll();
+    return;
+  }
+
+  setSyncStatus('⟳ Connecting...', '#38bdf8');
+
+  if (!BIN_ID) {
+    // First run — create a new bin
+    try {
+      const res = await fetch('https://api.jsonbin.io/v3/b', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Master-Key': JSONBIN_API_KEY,
+          'X-Bin-Name': 'daliga-nepal',
+          'X-Bin-Private': 'false'
+        },
+        body: JSON.stringify({ fixtures: generateFixtures() })
+      });
+      const data = await res.json();
+      if (data.metadata && data.metadata.id) {
+        BIN_ID = data.metadata.id;
+        localStorage.setItem('daliga_bin_id', BIN_ID);
+        state = data.record;
+        setSyncStatus('✓ Live — synced', '#22c55e');
+        renderAll();
+        startPolling();
+      } else {
+        setSyncStatus('✗ API key error — check key', '#ef4444');
+      }
+    } catch(e) {
+      setSyncStatus('✗ Network error', '#ef4444');
+    }
+    return;
+  }
+
+  // Load existing bin
+  try {
+    const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest`, {
+      headers: { 'X-Master-Key': JSONBIN_API_KEY }
+    });
+    const data = await res.json();
+    if (data.record && data.record.fixtures) {
+      state = data.record;
+      setSyncStatus('✓ Live — synced', '#22c55e');
+      renderAll();
+      startPolling();
+    } else {
+      setSyncStatus('✗ Bin not found — clearing ID', '#ef4444');
+      localStorage.removeItem('daliga_bin_id');
+      BIN_ID = '';
+      loadFromCloud();
+    }
+  } catch(e) {
+    setSyncStatus('✗ Network error', '#ef4444');
+  }
+}
+
+async function saveState() {
+  // Always save locally too as backup
+  localStorage.setItem('daliga_local', JSON.stringify(state));
+
+  if (!JSONBIN_API_KEY || JSONBIN_API_KEY === 'PASTE_YOUR_SECRET_KEY_HERE' || !BIN_ID) return;
+
+  isSaving = true;
+  setSyncStatus('⟳ Saving...', '#38bdf8');
+  try {
+    const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Master-Key': JSONBIN_API_KEY
+      },
+      body: JSON.stringify(state)
+    });
+    const data = await res.json();
+    if (data.record) {
+      setSyncStatus('✓ Live — saved', '#22c55e');
+    } else {
+      setSyncStatus('⚠ Save failed', '#facc15');
+    }
+  } catch(e) {
+    setSyncStatus('✗ Save error', '#ef4444');
+  }
+  isSaving = false;
+}
+
+// Poll every 10 seconds so friends see updates automatically
+function startPolling() {
+  if (pollInterval) clearInterval(pollInterval);
+  pollInterval = setInterval(async () => {
+    if (isSaving || !BIN_ID) return;
+    try {
+      const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest`, {
+        headers: { 'X-Master-Key': JSONBIN_API_KEY }
+      });
+      const data = await res.json();
+      if (data.record && data.record.fixtures) {
+        const newPlayed = data.record.fixtures.filter(f => f.played).length;
+        const curPlayed = state.fixtures.filter(f => f.played).length;
+        if (newPlayed !== curPlayed) {
+          state = data.record;
+          renderAll();
+          setSyncStatus('✓ Live — updated', '#22c55e');
+        }
+      }
+    } catch(e) {}
+  }, 10000);
+}
+
+// ── COMPUTE STANDINGS ──
+function computeStandings() {
+  const table = {};
+  CLUBS.forEach(c => {
+    table[c] = { club: c, mp: 0, w: 0, d: 0, l: 0, gf: 0, pts: 0 };
+  });
+
+  state.fixtures.forEach(f => {
+    if (!f.played) return;
+    const h = table[f.home], a = table[f.away];
+    h.mp++; h.gf += f.homeGoals;
+    a.mp++; a.gf += f.awayGoals;
+    if (f.homeGoals > f.awayGoals) {
+      h.w++; h.pts += 3; a.l++;
+    } else if (f.homeGoals < f.awayGoals) {
+      a.w++; a.pts += 3; h.l++;
+    } else {
+      h.d++; h.pts++; a.d++; a.pts++;
+    }
+  });
+
+  return Object.values(table).sort((a, b) => {
+    if (b.pts !== a.pts) return b.pts - a.pts;
+    return b.gf - a.gf;
+  });
+}
+
+// ── NEXT MATCH LOGIC ──
+function getNextFixture() {
+  const pending = state.fixtures.filter(f => !f.played);
+  if (pending.length === 0) return null;
+
+  // Count matches played per club
+  const played = {};
+  CLUBS.forEach(c => played[c] = 0);
+  state.fixtures.forEach(f => {
+    if (f.played) { played[f.home]++; played[f.away]++; }
+  });
+
+  // Find pending fixture where sum of (matches played by home + away) is minimized
+  let best = null, bestScore = Infinity;
+  pending.forEach(f => {
+    const score = played[f.home] + played[f.away];
+    if (score < bestScore) { bestScore = score; best = f; }
+  });
+  return best;
+}
+
+// ── RENDER STANDINGS ──
+function renderStandings() {
+  const rows = computeStandings();
+  const tbody = document.getElementById('standingsBody');
+  tbody.innerHTML = rows.map((r, i) => {
+    const rank = i + 1;
+    const rankClass = `rank-${rank}`;
+    return `<tr>
+      <td><span class="rank-badge ${rankClass}">${rank}</span></td>
+      <td><span class="club-name-cell">${r.club}</span></td>
+      <td>${r.mp}</td>
+      <td>${r.w}</td>
+      <td>${r.d}</td>
+      <td>${r.l}</td>
+      <td>${r.gf}</td>
+      <td><span class="pts-cell">${r.pts}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+// ── RENDER FIXTURES ──
+function renderFixtures() {
+  const list = document.getElementById('fixturesList');
+  const played = state.fixtures.filter(f => f.played).length;
+  document.getElementById('fixturesSub').textContent = `${played} / 40 played`;
+  const pct = Math.round(played / 40 * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+
+  list.innerHTML = state.fixtures.map(f => {
+    const badge = f.played
+      ? `<span class="status-badge status-played">PLAYED</span>`
+      : `<span class="status-badge status-pending">PENDING</span>`;
+    const score = f.played ? `<span class="fixture-score">${f.homeGoals} – ${f.awayGoals}</span>` : '';
+    return `<div class="fixture-item">
+      <span class="fixture-num">${f.id}</span>
+      <span class="fixture-teams">${f.home} <span style="color:var(--muted);font-weight:400">vs</span> ${f.away}</span>
+      ${score}
+      ${badge}
+    </div>`;
+  }).join('');
+}
+
+// ── RENDER NEXT MATCH ──
+function renderNextMatch() {
+  const next = getNextFixture();
+  const section = document.getElementById('nextMatchSection');
+  if (!next) {
+    section.innerHTML = `<div class="next-match-card">
+      <div>
+        <div class="next-match-label">Season Status</div>
+        <div class="next-match-teams">🏆 Season Complete!</div>
+        <div class="next-match-meta">All 40 fixtures have been played.</div>
+      </div>
+    </div>`;
+    return;
+  }
+  const played = state.fixtures.filter(f => f.played).length;
+  section.innerHTML = `<div class="next-match-card">
+    <div>
+      <div class="next-match-label">⚡ Next Fixture</div>
+      <div class="next-match-teams">
+        ${next.home}
+        <span class="vs-badge">VS</span>
+        ${next.away}
+      </div>
+      <div class="next-match-meta">Fixture #${next.id} &nbsp;·&nbsp; ${40 - played} remaining</div>
+    </div>
+    <div class="next-fixture-id" style="text-align:right">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--gold);line-height:1">${40 - played}</div>
+      <div style="font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase">Left</div>
+    </div>
+  </div>`;
+}
+
+// ── RENDER STATS BAR ──
+function renderStats() {
+  const played = state.fixtures.filter(f => f.played).length;
+  const standings = computeStandings();
+  const leader = played > 0 ? standings[0].club : '—';
+  const totalGoals = standings.reduce((s, r) => s + r.gf, 0);
+  document.getElementById('statsBar').innerHTML = `
+    <div class="stat-chip">
+      <span class="stat-chip-val">${played}</span>
+      <span class="stat-chip-label">Matches Played</span>
+    </div>
+    <div class="stat-chip">
+      <span class="stat-chip-val">${40 - played}</span>
+      <span class="stat-chip-label">Remaining</span>
+    </div>
+    <div class="stat-chip">
+      <span class="stat-chip-val">${totalGoals}</span>
+      <span class="stat-chip-label">Goals Scored</span>
+    </div>
+    <div class="stat-chip" style="flex:2">
+      <span class="stat-chip-val" style="font-size:17px;letter-spacing:0">${leader}</span>
+      <span class="stat-chip-label">Current Leader</span>
+    </div>
+  `;
+}
+
+// ── RENDER ENTRY PANEL ──
+function renderEntryPanel() {
+  const panel = document.getElementById('entryPanel');
+  const pending = state.fixtures.filter(f => !f.played);
+
+  if (pending.length === 0) {
+    panel.innerHTML = `<div class="season-complete">
+      <div class="season-complete-icon">🏆</div>
+      <div class="season-complete-title">Season Complete</div>
+      <p style="color:var(--muted);font-size:13px;margin-top:8px">All 40 matches have been recorded.</p>
+    </div>`;
+    return;
+  }
+
+  const next = getNextFixture();
+  const optionsHtml = pending.map(f =>
+    `<option value="${f.id}" ${f.id === next?.id ? 'selected' : ''}>
+      #${f.id}: ${f.home} vs ${f.away}
+    </option>`
+  ).join('');
+
+  panel.innerHTML = `
+    <div class="form-group" style="margin-bottom:16px">
+      <label class="form-label">Select Fixture</label>
+      <select id="fixtureSelect" onchange="onFixtureChange()">${optionsHtml}</select>
+    </div>
+    <div class="goals-row-new">
+      <div class="goal-group">
+        <div class="team-goal-label" id="homeLabel" style="font-size:12px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase;text-align:center;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${next?.home || ''}</div>
+        <div class="goal-spinner">
+          <button class="spinner-btn top" onclick="changeGoal('home',1)">▲</button>
+          <div class="spinner-display" id="homeDisplay">0</div>
+          <button class="spinner-btn bottom" onclick="changeGoal('home',-1)">▼</button>
+        </div>
+      </div>
+      <div class="vs-label" style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--muted);text-align:center;padding-top:22px">VS</div>
+      <div class="goal-group">
+        <div class="team-goal-label" id="awayLabel" style="font-size:12px;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;color:var(--muted);text-transform:uppercase;text-align:center;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${next?.away || ''}</div>
+        <div class="goal-spinner">
+          <button class="spinner-btn top" onclick="changeGoal('away',1)">▲</button>
+          <div class="spinner-display" id="awayDisplay">0</div>
+          <button class="spinner-btn bottom" onclick="changeGoal('away',-1)">▼</button>
+        </div>
+      </div>
+    </div>
+    <div id="entryMsg" class="error-msg"></div>
+    <div class="save-btn-row">
+      <button class="btn btn-gold" style="flex:1" onclick="saveResult()">Save Result</button>
+    </div>
+  `;
+  // init spinner state
+  window._spinnerVals = { home: 0, away: 0 };
+}
+
+function onFixtureChange() {
+  const sel = document.getElementById('fixtureSelect');
+  const id = parseInt(sel.value);
+  const fixture = state.fixtures.find(f => f.id === id);
+  if (!fixture) return;
+  document.getElementById('homeLabel').textContent = fixture.home;
+  document.getElementById('awayLabel').textContent = fixture.away;
+  document.getElementById('entryMsg').textContent = '';
+  document.getElementById('entryMsg').className = 'error-msg';
+  // reset spinners
+  window._spinnerVals = { home: 0, away: 0 };
+  document.getElementById('homeDisplay').textContent = '0';
+  document.getElementById('awayDisplay').textContent = '0';
+}
+
+function changeGoal(side, delta) {
+  if (!window._spinnerVals) window._spinnerVals = { home: 0, away: 0 };
+  let val = (window._spinnerVals[side] || 0) + delta;
+  if (val < 0) val = 0;
+  if (val > 99) val = 99;
+  window._spinnerVals[side] = val;
+  const el = document.getElementById(side + 'Display');
+  el.textContent = val;
+  el.classList.remove('bump');
+  void el.offsetWidth; // reflow to restart animation
+  el.classList.add('bump');
+}
+
+function saveResult() {
+  const sel = document.getElementById('fixtureSelect');
+  const id = parseInt(sel.value);
+  const fixture = state.fixtures.find(f => f.id === id);
+  const hg = (window._spinnerVals && window._spinnerVals.home) || 0;
+  const ag = (window._spinnerVals && window._spinnerVals.away) || 0;
+  const msg = document.getElementById('entryMsg');
+
+  if (!fixture) { showMsg(msg, 'No fixture selected.', true); return; }
+  if (fixture.played) { showMsg(msg, 'This fixture is already played.', true); return; }
+  if (isNaN(hg) || isNaN(ag) || hg < 0 || ag < 0) { showMsg(msg, 'Enter valid goal values (0 or more).', true); return; }
+
+  // Check 16-match limit per club
+  const homeMatches = state.fixtures.filter(f => f.played && (f.home === fixture.home || f.away === fixture.home)).length;
+  const awayMatches = state.fixtures.filter(f => f.played && (f.home === fixture.away || f.away === fixture.away)).length;
+  if (homeMatches >= 16) { showMsg(msg, `${fixture.home} has already played 16 matches.`, true); return; }
+  if (awayMatches >= 16) { showMsg(msg, `${fixture.away} has already played 16 matches.`, true); return; }
+
+  fixture.played = true;
+  fixture.homeGoals = hg;
+  fixture.awayGoals = ag;
+  saveState();
+  renderAll();
+  showMsg(document.getElementById('entryMsg'), `✓ Result saved: ${fixture.home} ${hg}–${ag} ${fixture.away}`, false);
+}
+
+function showMsg(el, text, isError) {
+  if (!el) return;
+  el.textContent = text;
+  el.className = isError ? 'error-msg' : 'success-msg';
+}
+
+// ── MODAL ──
+function openResetModal() {
+  document.getElementById('resetModal').classList.add('open');
+}
+function closeResetModal() {
+  document.getElementById('resetModal').classList.remove('open');
+}
+function confirmReset() {
+  state = { fixtures: generateFixtures() };
+  closeResetModal();
+  saveState();
+  renderAll();
+}
+
+// ── RENDER ALL ──
+function renderAll() {
+  renderStats();
+  renderNextMatch();
+  renderStandings();
+  renderFixtures();
+  renderEntryPanel();
+}
+
+// Close modal on overlay click
+document.getElementById('resetModal').addEventListener('click', function(e) {
+  if (e.target === this) closeResetModal();
+});
+
+// Init — load from cloud
+loadFromCloud();
+</script>
+
+
+</body></html>
